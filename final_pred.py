@@ -18,10 +18,6 @@ from PIL import Image, ImageTk
 
 offset=29
 
-
-os.environ["THEANO_FLAGS"] = "device=cuda, assert_no_cpu_op=True"
-
-
 # Application :
 
 class Application:
@@ -58,7 +54,7 @@ class Application:
         self.root.geometry("1300x700")
 
         self.panel = tk.Label(self.root)
-        self.panel.place(x=100, y=3, width=480, height=640)
+        self.panel.place(x=100, y=3, width=480, height=450)
 
         self.panel2 = tk.Label(self.root)  # initialize image panel
         self.panel2.place(x=700, y=115, width=400, height=400)
@@ -68,46 +64,43 @@ class Application:
         self.T.config(text="Sign Language To Text Conversion", font=("Courier", 30, "bold"))
 
         self.panel3 = tk.Label(self.root)  # Current Symbol
-        self.panel3.place(x=280, y=585)
+        self.panel3.place(x=280, y=485)
 
         self.T1 = tk.Label(self.root)
-        self.T1.place(x=10, y=580)
+        self.T1.place(x=10, y=480)
         self.T1.config(text="Character :", font=("Courier", 30, "bold"))
 
         self.panel5 = tk.Label(self.root)  # Sentence
-        self.panel5.place(x=260, y=632)
+        self.panel5.place(x=260, y=532)
 
         self.T3 = tk.Label(self.root)
-        self.T3.place(x=10, y=632)
+        self.T3.place(x=10, y=532)
         self.T3.config(text="Sentence :", font=("Courier", 30, "bold"))
 
         self.T4 = tk.Label(self.root)
-        self.T4.place(x=10, y=700)
+        self.T4.place(x=10, y=600)
         self.T4.config(text="Suggestions :", fg="red", font=("Courier", 30, "bold"))
 
 
         self.b1=tk.Button(self.root)
-        self.b1.place(x=390,y=700)
+        self.b1.place(x=390,y=600)
 
         self.b2 = tk.Button(self.root)
-        self.b2.place(x=590, y=700)
+        self.b2.place(x=590, y=600)
 
         self.b3 = tk.Button(self.root)
-        self.b3.place(x=790, y=700)
+        self.b3.place(x=690, y=600)
 
         self.b4 = tk.Button(self.root)
-        self.b4.place(x=990, y=700)
+        self.b4.place(x=890, y=600)
 
         self.speak = tk.Button(self.root)
-        self.speak.place(x=1305, y=630)
+        self.speak.place(x=1105, y=530)
         self.speak.config(text="Speak", font=("Courier", 20), wraplength=100, command=self.speak_fun)
 
         self.clear = tk.Button(self.root)
-        self.clear.place(x=1205, y=630)
+        self.clear.place(x=1105, y=600)
         self.clear.config(text="Clear", font=("Courier", 20), wraplength=100, command=self.clear_fun)
-
-
-
 
 
         self.str = " "
@@ -118,7 +111,7 @@ class Application:
 
 
         self.word1=" "
-        self.word2 = " "
+        self.word2 =" "
         self.word3 = " "
         self.word4 = " "
 
@@ -223,7 +216,7 @@ class Application:
                 x, y, w, h = hand['bbox']
                 image = cv2image_copy[y - offset:y + h + offset, x - offset:x + w + offset]
 
-                white = cv2.imread("C:\\Users\\devansh raval\\PycharmProjects\\pythonProject\\white.jpg")
+                white = cv2.imread("white.jpg")
                 # img_final=img_final1=img_final2=0
 
                 handz = hd2.findHands(image, draw=False, flipType=True)
@@ -318,8 +311,6 @@ class Application:
         last_idx = len(self.str)
         self.str = self.str[:idx_word]
         self.str = self.str + self.word3.upper()
-
-
 
     def action4(self):
         idx_space = self.str.rfind(" ")
@@ -726,15 +717,13 @@ class Application:
             if (self.pts[6][1] > self.pts[8][1] and self.pts[10][1] < self.pts[12][1] and self.pts[14][1] < self.pts[16][1] and self.pts[18][1] > self.pts[20][1]):
                 ch1=" "
 
-
-
         print(self.pts[4][0] < self.pts[5][0])
         if ch1 == 'E' or ch1=='Y' or ch1=='B':
             if (self.pts[4][0] < self.pts[5][0]) and (self.pts[6][1] > self.pts[8][1] and self.pts[10][1] > self.pts[12][1] and self.pts[14][1] > self.pts[16][1] and self.pts[18][1] > self.pts[20][1]):
                 ch1="next"
 
 
-        if ch1 == 'Next' or 'B' or 'C' or 'H' or 'F' or 'X':
+        if ch1 == 'Next' or ch1 == 'B' or ch1 == 'C' or ch1 == 'H' or ch1 == 'F' or ch1 == 'X':
             if (self.pts[0][0] > self.pts[8][0] and self.pts[0][0] > self.pts[12][0] and self.pts[0][0] > self.pts[16][0] and self.pts[0][0] > self.pts[20][0]) and (self.pts[4][1] < self.pts[8][1] and self.pts[4][1] < self.pts[12][1] and self.pts[4][1] < self.pts[16][1] and self.pts[4][1] < self.pts[20][1]) and (self.pts[4][1] < self.pts[6][1] and self.pts[4][1] < self.pts[10][1] and self.pts[4][1] < self.pts[14][1] and self.pts[4][1] < self.pts[18][1]):
                 ch1 = 'Backspace'
 
